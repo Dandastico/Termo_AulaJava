@@ -3,6 +3,7 @@
  * um array com palavras aleatórias armazenadas
  * um método que seleciona um dos valores armazenados no array acima
  * um for-loop com no máximo 5 tentativas
+ * verificar número de letras do chute, permitindo palavras com 5 caracteres
  * comparar cada caractere da tentativa com a palavra-alvo
  * demonstrar uma das 3 alternativas do caractere (lugar certo, lugar errado e caractere errado)
  * sair do for-loop se o chute for igual ao alvo
@@ -24,13 +25,16 @@ class Termo {
 
         //instancia o verificador com o alvo
         Verificador verificador = new Verificador(alvo);
+        //instancia contador de letras
+        ContadorLetras contadorLetras = new ContadorLetras(" ");
+
+        //instancia objeto Scanner
+        Scanner input = new Scanner(System.in);
 
         System.out.println(SEPARADOR_HORIZONTAL);
         System.out.println("Bem vindo ao Joguinho Supimposo!\nVocê tem 5 chances para acertar a palavra!");
         System.out.println(SEPARADOR_HORIZONTAL);
 
-        //instancia objeto Scanner
-        Scanner input = new Scanner(System.in);
 
         // começar for-loop para contabilizar tentativas
         for (int turno = 0; turno < TENTATIVAS; turno++)
@@ -38,6 +42,16 @@ class Termo {
             //pede pelo input
             System.out.print(turno+1+"º tentativa -> "); //texto guia do input
             chute = input.nextLine().toUpperCase(); //variável que armazena input
+
+            //verificar se chute tem 5 letras
+            contadorLetras.setPalavra(chute);
+            if(!contadorLetras.validarPalavra())
+            {
+                System.out.println("\nApenas palavras com 5 letras são válidas\nTente novamente!");
+                System.out.println(SEPARADOR_HORIZONTAL);
+                turno--; //diminui 1 turno
+                continue; //retorna ao começo do loop
+            }
 
             //verifica cada caractere e imprime o resultado de cada um
             verificador.setChute(chute); //cada chute precisa jogar no objeto
